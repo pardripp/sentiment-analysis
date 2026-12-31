@@ -4,11 +4,12 @@
 
 **Reads a movie review, gives a verdict and a score out of 100, and shows the words that pushed it either way.**
 
+[![Live demo](https://img.shields.io/badge/demo-live-1f5fbf)](https://pardripp.github.io/sentiment-analysis/)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776ab?logo=python&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-ff6f00?logo=tensorflow&logoColor=white)
 ![Best test accuracy 90.4%](https://img.shields.io/badge/IMDb%20test%20accuracy-90.4%25-1a7f37)
 
-[Original notebook](RNN.ipynb) · [Results](#results) · [Where it breaks](#where-it-breaks) · [Run it](#run-it)
+[Live demo](https://pardripp.github.io/sentiment-analysis/) · [Original notebook](RNN.ipynb) · [Results](#results) · [Where it breaks](#where-it-breaks) · [Run it](#run-it)
 
 <img src="docs/demo.png" width="640" alt="The demo reading 'The acting was not bad at all, and the story was never boring'. All three models wrongly call it negative.">
 
@@ -84,7 +85,7 @@ The ending matters most, so cutting the start costs little. Reading everything h
 
 ## The demo
 
-Open [`web/index.html`](web/index.html). Paste a review to get a final verdict and a score out
+Open the [live demo](https://pardripp.github.io/sentiment-analysis/), or [`web/index.html`](web/index.html) on your own computer. Paste a review to get a final verdict and a score out
 of 100, then pick any of the three models to see its reasons.
 
 The final score comes from the word counter alone. On validation data it scored 90.5%, and averaging it with
@@ -138,6 +139,7 @@ are fixed, so a rerun gives the same numbers. Another processor or TensorFlow ve
 ├── run_all.sh         Runs all of the above
 ├── results/           Every measured number
 ├── docs/              Images for this page
+├── index.html         Sends visitors of the website to web/
 └── web/               The demo
 ```
 
