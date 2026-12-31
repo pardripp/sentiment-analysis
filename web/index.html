@@ -175,7 +175,7 @@ async function explain(reading) {
   fill("down", ranked.filter((r) => r[1] < 0).reverse().slice(0, 6), "neg");
 }
 
-if (!globalThis.MODEL) $("error").textContent = "model.js did not load. Run python export_web.py first.";
+if (!globalThis.MODEL) $("error").textContent = "model.js did not load. Run python src/export_web.py first.";
 else {
   app = Sentiment.load(MODEL);
   $("examples").append(...EXAMPLES.map(([name, text]) => { const b = el("button", "", name); b.type = "button"; b.onclick = () => { $("text").value = text; update(); }; return b; }));

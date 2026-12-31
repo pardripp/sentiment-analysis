@@ -10,7 +10,7 @@ import tensorflow as tf
 
 import data
 
-NAMES = {"simple_rnn": "Original RNN", "gru": "GRU", "lstm": "LSTM", "bigru": "Two-way GRU"}
+NAMES = {"simple_rnn": "Original RNN", "gru": "GRU", "lstm": "LSTM", "bigru": "Bidirectional GRU"}
 
 KINDS = {tf.keras.layers.SimpleRNN: "rnn", tf.keras.layers.GRU: "gru", tf.keras.layers.LSTM: "lstm"}
 

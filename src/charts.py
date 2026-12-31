@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 BLUE, ORANGE, AQUA, INK, SOFT, GRID = "#257de0", "#f47230", "#00b894", "#191919", "#666666", "#e6e6e6"
-NAMES = {"simple_rnn": "Original RNN", "gru": "GRU", "lstm": "LSTM", "bigru": "Two-way GRU", "baseline": "Word counts"}
+NAMES = {"simple_rnn": "Original RNN", "gru": "GRU", "lstm": "LSTM", "bigru": "Bidirectional GRU", "baseline": "Word counts"}
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "text.color": INK, "axes.labelcolor": SOFT,
                      "xtick.color": SOFT, "ytick.color": SOFT, "axes.edgecolor": GRID, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "axes.axisbelow": True})

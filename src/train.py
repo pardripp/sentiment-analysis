@@ -1,4 +1,4 @@
-"""Trains one neural model:  python train.py simple_rnn --seed 1
+"""Trains one neural model:  python src/train.py simple_rnn --seed 1
 
 simple_rnn is the original notebook's model and settings. Only training and validation
 data are used here; evaluate.py is the only script that touches the test set.
