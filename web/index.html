@@ -24,6 +24,11 @@ button { font:inherit; color:inherit; cursor:pointer; }
 .models { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:12px 0 24px; }
 .model { text-align:left; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
 .model[aria-pressed=true] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+.final { display:flex; flex-wrap:wrap; align-items:center; gap:12px 28px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 24px; margin-bottom:32px; }
+.score { font-size:64px; font-weight:700; line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.score small { font-size:22px; font-weight:500; letter-spacing:0; color:var(--soft); }
+.final > div { flex:1 1 300px; } .final h2 { font-size:26px; line-height:1.2; } .final .bar { max-width:none; }
+.final p { font-size:14px; }
 .model span { display:block; } .name { font-weight:600; } .verdict { font-size:22px; font-weight:650; margin-top:6px; }
 .bar { height:8px; border-radius:4px; margin:10px 0 8px; background:var(--line); position:relative; overflow:hidden; }
 .bar i { position:absolute; top:0; bottom:0; } .bar b { position:absolute; left:50%; top:0; bottom:0; width:2px; margin-left:-1px; background:var(--card); }
@@ -46,11 +51,17 @@ footer { margin-top:28px; font-size:14px; color:var(--soft); }
 <body>
 <main>
   <h1>Movie Review Sentiment</h1>
-  <p class="soft">Paste a review. Three models score it, and each one shows the words that pushed it either way.</p>
+  <p class="soft">Paste a review to get a verdict, a score out of 100 and the words that decided it.</p>
   <textarea id="text" aria-label="Movie review" placeholder="Paste a movie review here"></textarea>
   <div class="examples"><span class="soft">Try one:</span><span id="examples" style="display:contents"></span></div>
   <section id="result" hidden>
-    <h2>Scores</h2>
+    <div class="final" id="final" role="status">
+      <div class="score" style="flex:none"><span id="score"></span><small> / 100</small></div>
+      <div><h2 id="judgement"></h2><div class="bar" id="finalBar"></div>
+        <p id="agree"></p>
+        <p class="soft">0 means surely negative, 100 surely positive. It shows how sure the most accurate model is, not a star rating.</p></div>
+    </div>
+    <h2>What each model said</h2>
     <div class="models" id="models"></div>
     <div class="panel">
       <h2 id="heading"></h2>
@@ -86,21 +97,39 @@ let app, selected = "baseline", run = 0, timer;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const verdict = (p) => (p >= 0.6 ? "Positive" : p <= 0.4 ? "Negative" : "Unsure");
 
+const points = (p) => Math.min(99, Math.max(1, Math.round(p * 100)));
+const judgement = (p) => (p >= 0.8 ? "Positive review" : p >= 0.6 ? "Leans positive" : p > 0.4 ? "Too close to call" : p > 0.2 ? "Leans negative" : "Negative review");
+function paint(bar, p) {
+  const fill = el("i");
+  fill.style.left = Math.min(p, 0.5) * 100 + "%"; fill.style.width = Math.abs(p - 0.5) * 100 + "%";
+  fill.style.background = `rgb(var(--${p >= 0.5 ? "pos" : "neg"}))`;
+  bar.replaceChildren(fill, el("b"));
+  return bar;
+}
+
+/* The word counter decides: on validation data it beat every average with the other models. */
+function decide(scores) {
+  const p = scores.find((s) => s.id === "baseline").p;
+  $("score").textContent = points(p);
+  $("judgement").textContent = judgement(p);
+  paint($("finalBar"), p);
+  const others = scores.filter((s) => s.id !== "baseline" && (s.p >= 0.5) !== (p >= 0.5)).map((s) => s.name);
+  $("agree").textContent = others.length ? `${others.join(" and ")} disagree${others.length > 1 ? "" : "s"}, so treat this with care.` : "All three models agree.";
+}
+
 function update() {
   const reading = app.read($("text").value);
   $("result").hidden = reading.words.length === 0;
   if (!reading.words.length) { run++; return; }
+  const scores = app.models.map((m) => ({ id: m.id, name: m.name, p: Sentiment.sigmoid(m.engine.score(reading.ids)) }));
+  decide(scores);
   const box = $("models");
-  box.replaceChildren(...app.models.map((m) => {
-    const p = Sentiment.sigmoid(m.engine.score(reading.ids)), card = el("button", "model");
+  box.replaceChildren(...app.models.map((m, i) => {
+    const p = scores[i].p, card = el("button", "model");
     card.type = "button"; card.dataset.id = m.id;
     card.setAttribute("aria-pressed", m.id === selected);
-    const bar = el("span", "bar"), fill = el("i");
-    fill.style.left = Math.min(p, 0.5) * 100 + "%"; fill.style.width = Math.abs(p - 0.5) * 100 + "%";
-    fill.style.background = `rgb(var(--${p >= 0.5 ? "pos" : "neg"}))`;
-    bar.append(fill, el("b"));
-    card.append(el("span", "name", m.name), el("span", "verdict", verdict(p)), bar,
-      el("small", "", `${Math.min(99, Math.max(1, Math.round(p * 100)))}% positive. Right on ${(m.accuracy * 100).toFixed(1)}% of test reviews.`));
+    card.append(el("span", "name", m.name), el("span", "verdict", verdict(p)), paint(el("span", "bar"), p),
+      el("small", "", `${points(p)} / 100. Right on ${(m.accuracy * 100).toFixed(1)}% of test reviews.`));
     card.onclick = () => { selected = m.id; for (const c of box.children) c.setAttribute("aria-pressed", c.dataset.id === m.id); explain(reading); };
     return card;
   }));

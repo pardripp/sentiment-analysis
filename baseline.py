@@ -8,6 +8,7 @@ import os
 import warnings
 
 import joblib
+import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
@@ -34,12 +35,18 @@ def main():
             scores[f"{name}_C{c}"] = score
             print(f"{name:16} C={c:<3} validation {score:.4f}", flush=True)
             if best is None or score > best[0]:
-                best = (score, f"{name}_C{c}", make_pipeline(vectorizer, classifier))
+                best = (score, f"{name}_C{c}", make_pipeline(vectorizer, classifier),
+                        classifier.predict_proba(x_val)[:, 1])
     os.makedirs("models", exist_ok=True)
     os.makedirs("results", exist_ok=True)
     joblib.dump(best[2], "models/baseline.joblib", compress=3)
+    # Does a score of 70 really mean about 70% positive? The demo shows this score out of 100.
+    bands = {}
+    for low in range(0, 100, 20):
+        rows = np.clip(best[3] * 100 // 20 * 20, 0, 80) == low
+        bands[f"{low}-{low + 20}"] = {"reviews": int(rows.sum()), "actually_positive": float(sets["val"][1][rows].mean())}
     with open("results/baseline_validation.json", "w") as f:
-        json.dump({"chosen": best[1], "validation_accuracy": scores}, f, indent=1)
+        json.dump({"chosen": best[1], "validation_accuracy": scores, "score_bands": bands}, f, indent=1)
 
 
 if __name__ == "__main__":

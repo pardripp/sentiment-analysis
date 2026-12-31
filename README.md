@@ -2,7 +2,7 @@
 
 # Movie Review Sentiment
 
-**Reads a movie review, decides whether it is positive or negative, and shows the words that pushed it either way.**
+**Reads a movie review, gives a verdict and a score out of 100, and shows the words that pushed it either way.**
 
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776ab?logo=python&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-ff6f00?logo=tensorflow&logoColor=white)
@@ -84,8 +84,13 @@ The ending matters most, so cutting the start costs little. Reading everything h
 
 ## The demo
 
-Open [`web/index.html`](web/index.html). Paste a review to get a score from three models, then pick a
-model to see its reasons.
+Open [`web/index.html`](web/index.html). Paste a review to get a final verdict and a score out
+of 100, then pick any of the three models to see its reasons.
+
+The final score comes from the word counter alone. On validation data it scored 90.5%, and averaging it with
+the LSTM lowered that to 89.4%. The score says how sure the model is that the review is positive. It is not a
+star rating. It can be taken at face value: of the validation reviews scored 60 to 80, 73% were
+positive, and of those scored 80 to 100, 97% were.
 
 - For the word counter, each word's push is exact, because the score is a plain sum.
 - For the networks, each push is how far the score moves when that one word is hidden.

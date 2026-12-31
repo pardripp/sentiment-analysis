@@ -9,5 +9,27 @@
   "words_and_pairs_C3": 0.905,
   "words_and_pairs_C10": 0.9054,
   "words_and_pairs_C30": 0.903
+ },
+ "score_bands": {
+  "0-20": {
+   "reviews": 1881,
+   "actually_positive": 0.02658160589635372
+  },
+  "20-40": {
+   "reviews": 436,
+   "actually_positive": 0.2293577939271927
+  },
+  "40-60": {
+   "reviews": 365,
+   "actually_positive": 0.465753436088562
+  },
+  "60-80": {
+   "reviews": 442,
+   "actually_positive": 0.733031690120697
+  },
+  "80-100": {
+   "reviews": 1876,
+   "actually_positive": 0.9728145003318787
+  }
  }
 }
