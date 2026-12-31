@@ -1,0 +1,13 @@
+{
+ "chosen": "words_and_pairs_C10",
+ "validation_accuracy": {
+  "words_C1": 0.8936,
+  "words_C3": 0.894,
+  "words_C10": 0.8912,
+  "words_C30": 0.8842,
+  "words_and_pairs_C1": 0.8972,
+  "words_and_pairs_C3": 0.905,
+  "words_and_pairs_C10": 0.9054,
+  "words_and_pairs_C30": 0.903
+ }
+}

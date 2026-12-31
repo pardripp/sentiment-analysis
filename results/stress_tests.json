@@ -1,0 +1,106 @@
+{
+ "negation": {
+  "plain positive (was good)": {
+   "sentences": 96,
+   "simple_rnn": 0.45625,
+   "lstm": 0.7118055555555557,
+   "baseline": 0.7708333333333334
+  },
+  "plain negative (was bad)": {
+   "sentences": 80,
+   "simple_rnn": 0.8674999999999999,
+   "lstm": 1.0,
+   "baseline": 1.0
+  },
+  "negated positive (was not good)": {
+   "sentences": 192,
+   "simple_rnn": 0.6093749999999999,
+   "lstm": 0.3506944444444444,
+   "baseline": 0.515625
+  },
+  "negated negative (was not bad)": {
+   "sentences": 160,
+   "simple_rnn": 0.12999999999999998,
+   "lstm": 0.0,
+   "baseline": 0.0
+  }
+ },
+ "negation_in_real_reviews": {
+  "not good": {
+   "reviews": 129,
+   "actually_positive": 0.1782945692539215,
+   "simple_rnn": 0.7937984496124032,
+   "lstm": 0.8552971576227391,
+   "baseline": 0.9224806201550387
+  },
+  "not bad": {
+   "reviews": 135,
+   "actually_positive": 0.28148147463798523,
+   "simple_rnn": 0.7629629629629631,
+   "lstm": 0.8518518518518517,
+   "baseline": 0.8074074074074075
+  }
+ },
+ "sarcasm": {
+  "sarcastic": {
+   "sentences": 20,
+   "simple_rnn": 0.53,
+   "lstm": 0.4000000000000001,
+   "baseline": 0.2
+  },
+  "said plainly": {
+   "sentences": 20,
+   "simple_rnn": 0.82,
+   "lstm": 1.0,
+   "baseline": 0.95
+  }
+ },
+ "long_reviews": {
+  "val": {
+   "reviews": 436,
+   "last 500": {
+    "simple_rnn": 0.771559633027523,
+    "lstm": 0.8577981651376146,
+    "baseline": 0.9036697247706422
+   },
+   "first 500": {
+    "simple_rnn": 0.7041284403669725,
+    "lstm": 0.8241590214067278,
+    "baseline": 0.8876146788990825
+   },
+   "first 250 + last 250": {
+    "simple_rnn": 0.7724770642201835,
+    "lstm": 0.8555045871559632,
+    "baseline": 0.9036697247706422
+   },
+   "whole review": {
+    "simple_rnn": 0.7697247706422019,
+    "lstm": 0.8577981651376146,
+    "baseline": 0.9128440366972477
+   }
+  },
+  "test": {
+   "reviews": 1925,
+   "last 500": {
+    "simple_rnn": 0.7736103896103896,
+    "lstm": 0.8445021645021645,
+    "baseline": 0.8898701298701299
+   },
+   "first 500": {
+    "simple_rnn": 0.6903896103896103,
+    "lstm": 0.7967099567099568,
+    "baseline": 0.8706493506493507
+   },
+   "first 250 + last 250": {
+    "simple_rnn": 0.7747532467532467,
+    "lstm": 0.8425974025974026,
+    "baseline": 0.8872727272727273
+   },
+   "whole review": {
+    "simple_rnn": 0.7727792207792208,
+    "lstm": 0.8453679653679654,
+    "baseline": 0.9018181818181819
+   }
+  }
+ }
+}
